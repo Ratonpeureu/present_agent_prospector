@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prospector · Trouver. Contacter. Décrocher le rendez-vous.</title>
+<meta name="description" content="Logiciel de prospection commerciale tout-en-un : trouve des entreprises et des décideurs, vérifie les emails et numéros, envoie des campagnes email et téléphone, répond aux prospects avec l'aide d'une IA. Pour Windows, Mac et Linux.">
+<meta property="og:title" content="Prospector · prospection commerciale tout-en-un">
+<meta property="og:description" content="Trouver, enrichir, vérifier, contacter par email et par téléphone, répondre, décrocher le rendez-vous.">
+<meta property="og:image" content="images/prospection.webp">
+<meta name="theme-color" content="#0b0b12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234f46e5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='white' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- icônes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-win" viewBox="0 0 24 24"><path d="M2 4.2l8.6-1.2v8.3H2zM11.8 2.8L22 1.3v10H11.8zM2 12.5h8.6v8.3L2 19.6zM11.8 12.5H22v10.2l-10.2-1.4z"/></symbol>
+  <symbol id="i-mac" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+  <symbol id="i-lin" viewBox="0 0 24 24"><path d="M3 3h18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3.2 4.4L5 8.6l3.4 3.4L5 15.4l1.2 1.2L10.8 12zM12 15.5v1.6h6v-1.6z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-dock" viewBox="0 0 24 24"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v11.2l4.3-4.3 1.4 1.4L12 17 6.3 11.3l1.4-1.4L11 14.2V3zM4 19h16v2H4z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zM5 10v9h14v-9zm0-4v2h14V6z" fill="#292929"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 3.2V17h16V8.2l-8 5.3z" fill="#4f46e5"/></symbol>
+  <symbol id="i-hook" viewBox="0 0 24 24"><path d="M10 4a3 3 0 1 1 2.2 2.9L9.4 11.8a3 3 0 0 1 4.2.6h3.8a3 3 0 1 1 0 2h-3.8a3 3 0 1 1-5.5-2.2L10.9 8A3 3 0 0 1 10 4z" fill="#4f46e5"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Prospector</a>
+    <nav>
+      <a href="#fonctions">Fonctionnalités</a>
+      <a href="#sources">Sources</a>
+      <a href="#connecteurs">Connecteurs</a>
+      <a href="#equipe">Mode équipe</a>
+      <a href="#telecharger">Télécharger</a>
+      <a href="docs.html">Documentation</a>
+    </nav>
+    <a class="btn p sm" href="#telecharger"><svg><use href="#i-dl"/></svg>Télécharger</a>
+    <button class="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero dark" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="tag"><b>NOUVEAU</b>Disponible pour Windows · Mac · Linux</div>
+    <h1><span>Trouver.</span><span>Contacter.</span><span><em>Décrocher le <nobr>rendez-vous.</nobr></em></span></h1>
+    <p class="lead" style="color:#c7c7d1">Le logiciel de prospection commerciale tout-en-un : il trouve des entreprises et des décideurs, vérifie leurs emails et numéros, envoie des campagnes email et téléphone, et répond aux prospects avec l'aide d'une IA qui n'invente rien.</p>
+    <div class="row">
+      <a class="btn p" id="dlMain" data-zip href="#telecharger"><svg><use href="#i-dl"/></svg><span>Télécharger l'outil</span></a>
+      <a class="btn g" href="docs.html">Lire la documentation</a>
+      <a class="btn g" data-repo href="#"><svg><use href="#i-gh"/></svg>GitHub</a>
+    </div>
+    <p class="os-note" id="osNote">Installation en un double-clic · <b>Windows</b> · <b>macOS</b> · <b>Linux</b></p>
+    <div class="stats">
+      <div><b data-count="100" data-suf="+">100+</b>pays couverts</div>
+      <div><b data-count="11">11</b>sources intégrées</div>
+      <div><b data-count="16">16</b>secteurs prédéfinis</div>
+      <div><b data-count="3" data-suf=" j">3 j</b>d'essai</div>
+    </div>
+    <div class="hero-shot">
+      <figure class="frame"><div class="dots"><i></i><i></i><i></i></div><img src="images/prospection.webp" alt="Écran de prospection multi-sources de Prospector" width="1402" height="963"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ LOGOS ═════════ -->
+<div class="marq">
+  <p>Branché sur vos outils : emails, IA, rendez-vous, téléphonie et CRM</p>
+  <div class="track">
+    <div class="chip"><img src="images/logos/gmail.webp" alt="">Gmail</div>
+    <div class="chip"><img src="images/logos/outlook.webp" alt="">Outlook · Microsoft 365</div>
+    <div class="chip"><svg><use href="#i-mail"/></svg>IMAP / SMTP</div>
+    <div class="chip"><img src="images/logos/groq.webp" alt="">Groq</div>
+    <div class="chip"><svg><use href="#i-cal"/></svg>Cal.com</div>
+    <div class="chip"><img src="images/logos/whatsapp.webp" alt="">WhatsApp</div>
+    <div class="chip"><img src="images/logos/twilio.webp" alt="">Twilio</div>
+    <div class="chip"><img src="images/logos/aircall.webp" alt="">Aircall</div>
+    <div class="chip"><img src="images/logos/softphone.webp" alt="">Softphone</div>
+    <div class="chip"><img src="images/logos/zapier.webp" alt="">Zapier</div>
+    <div class="chip"><img src="images/logos/hubspot.webp" alt="">HubSpot</div>
+    <div class="chip"><img src="images/logos/pipedrive.webp" alt="">Pipedrive</div>
+    <div class="chip"><img src="images/logos/salesforce.webp" alt="">Salesforce</div>
+    <div class="chip"><img src="images/logos/zoho.webp" alt="">Zoho CRM</div>
+  </div>
+</div>
+
+<!-- ═════════ CYCLE ═════════ -->
+<section id="cycle">
+  <div class="wrap">
+    <h2 class="rv" style="max-width:820px">Tout le cycle de vente,<br><em>au même endroit.</em></h2>
+    <p class="lead rv d1">Plus besoin d'assembler un fichier, un vérificateur, un outil d'emailing et un tableau d'appels. Prospector enchaîne chaque étape, et chaque contact garde sa source, sa date et sa preuve.</p>
+    <div class="steps">
+      <div class="step rv"><span>1</span><h3>Trouver</h3><p>Des entreprises dans plus de 100 pays, depuis 11 sources.</p></div>
+      <div class="step rv d1"><span>2</span><h3>Enrichir</h3><p>Décideurs, emails et téléphones lus sur les sites et les registres.</p></div>
+      <div class="step rv d2"><span>3</span><h3>Vérifier</h3><p>Chaque adresse testée, sans envoyer de message.</p></div>
+      <div class="step rv d3"><span>4</span><h3>Contacter</h3><p>Séquences email et campagnes d'appels, sans doublons.</p></div>
+      <div class="step rv d3"><span>5</span><h3>Répondre</h3><p>L'IA classe les réponses et prépare vos brouillons.</p></div>
+      <div class="step rv d3"><span>6</span><h3>Décrocher le RDV</h3><p>Créneaux réellement libres, réservés automatiquement.</p></div>
+    </div>
+    <div class="note rv"><b>Pensé pour l'international</b><span>Particulièrement adapté à l'Afrique francophone, avec repli automatique sur le web et les bases ouvertes là où il n'existe pas de registre officiel.</span></div>
+  </div>
+</section>
+
+<!-- ═════════ EXPLORATEUR ═════════ -->
+<section id="fonctions" class="dark">
+  <div class="wrap" id="explorer">
+    <div class="tag"><b>01</b>Fonctionnalités</div>
+    <h2 class="rv" style="max-width:860px">Un outil complet,<br><em>de la recherche au <nobr>rendez-vous.</nobr></em></h2>
+    <div class="tabs rv">
+      <button class="tab">Prospection<i></i></button>
+      <button class="tab">Recherche IA<i></i></button>
+      <button class="tab">Entreprises &amp; contacts<i></i></button>
+      <button class="tab">Campagnes email<i></i></button>
+      <button class="tab">Réponses &amp; RDV<i></i></button>
+      <button class="tab">Délivrabilité<i></i></button>
+      <button class="tab">Appels<i></i></button>
+      <button class="tab">Démarrage guidé<i></i></button>
+    </div>
+
+    <div class="panel"><div>
+      <h3>Lancez la recherche. Fermez la page.</h3>
+      <p>La recherche multi-sources tourne en tâche de fond et reprend seule au dernier point d'avancement si elle est interrompue.</p>
+      <ul class="ticks"><li>Plusieurs secteurs et plusieurs pays dans une même recherche</li><li>Raccourcis par zone : Afrique de l'Ouest, Afrique centrale, Maghreb, Europe</li><li>16 secteurs prédéfinis, traduits automatiquement pour chaque source</li><li>Récapitulatif en direct et bouton « Réutiliser » pour relancer une ancienne recherche</li></ul>
+    </div><div class="stage"><figure class="frame"><div class="dots"><i></i><i></i><i></i></div><img loading="lazy" src="images/prospection.webp" alt="Prospection"></figure></div></div>
+
+    <div class="panel"><div>
+      <h3>Un agent de recherche qui cite ses sources.</h3>
+      <p>« Trouve-moi les contacts de Sonatel (Sénégal) : décideurs, emails, téléphones. » L'agent pilote registres, sites, presse, offres d'emploi et marchés publics.</p>
+      <ul class="ticks"><li>Dossier sourcé : fiche, contacts, organigramme, clients, partenaires, marchés gagnés, accroches d'actualité</li><li>Rien n'est inventé : chaque information porte sa source cliquable, ce qui n'est pas prouvé est retiré</li><li>Protection anti-homonymes (nom et pays) et emails vérifiés en SMTP pour les décideurs</li><li>Approche recommandée avec brouillon du premier message</li></ul>
+    </div><div class="stage"><figure class="frame"><div class="dots"><i></i><i></i><i></i></div><img loading="lazy" src="images/recherche-ia.webp" alt="Recherche IA"></figure></div></div>
+
+    <div class="panel"><div>
+      <h3>Des personnes, pas seulement des « contact@ ».</h3>
+      <p>Une base unique et dédoublonnée : numéro légal, puis domaine, puis nom et ville. Prospector lit les pages contact, équipe, direction et mentions légales.</p>
+      <ul class="ticks"><li>Extraction : nom, poste, email, téléphone, profil</li><li>Classement par niveau (dirigeant, directeur, manager, équipe) et par département</li><li>Adresses probables conservées seulement si elles sont confirmées</li><li>Import CSV, Excel, PDF, page HTML ou lien web, export Excel ou CSV</li></ul>
+    </div><div class="stage"><figure class="frame"><div class="dots"><i></i><i></i><i></i></div><img loading="lazy" src="images/entreprises.webp" alt="Entreprises"></figure><figure class="frame inset"><img loading="lazy" src="images/contacts.webp" alt="Contacts"></figure></div></div>
+
+    <div class="panel"><div>
+      <h3>Des séquences qui sonnent comme vous.</h3>
+      <p>Premier email et relances avec délais ; les relances s'arrêtent dès que le lead répond.</p>
+      <ul class="ticks"><li>Personnalisation : prénom, entreprise, poste, ville, lien de rendez-vous et variantes {Bonjour|Salut}</li><li>Plusieurs boîtes expéditrices avec répartition de la charge</li><li>Planning : jours, heures, fuseau, limite quotidienne</li><li>Pièces jointes jusqu'à 10 Mo par fichier, 15 Mo au total</li></ul>
+    </div><div class="stage"><figure class="frame"><div class="dots"><i></i><i></i><i></i></div><img loading="lazy" src="images/campagne-emails.webp" alt="Éditeur de séquence"></figure><figure class="frame inset"><img loading="lazy" src="images/planning.webp" alt="Planning d'envoi"></figure></div></div>
+
+    <div class="panel"><div>
+      <h3>L'IA classe, résume et prépare la réponse.</h3>
+      <p>Trois modes par campagne : l'IA prépare un brouillon que vous validez (conseillé), l'IA répond seule avec un seuil de confiance, ou pas d'IA.</p>
+      <ul class="ticks"><li>Classement : intéressé, demande de rendez-vous, question, objection, pas intéressé, désinscription, absent</li><li>Intégration Cal.com : créneaux réellement libres, réservation automatique à la confirmation</li><li>L'IA n'utilise que ce que vous lui avez appris (image de marque)</li><li>Calendrier mensuel unique avec badge IA</li></ul>
+    </div><div class="stage"><figure class="frame"><div class="dots"><i></i><i></i><i></i></div><img loading="lazy" src="images/reponses-rdv.webp" alt="Réponses et rendez-vous"></figure></div></div>
+
+    <div class="panel"><div>
+      <h3>Arriver en boîte de réception, pas en spam.</h3>
+      <p>Connectez Gmail, Microsoft 365 / Outlook ou tout fournisseur IMAP/SMTP, avec test de connexion.</p>
+      <ul class="ticks"><li>Réchauffement automatique entre vos boîtes</li><li>Montée en charge lente, limites quotidiennes et horaires</li><li>Rebonds et désinscriptions gérés seuls et ajoutés à la blacklist</li><li>Résultats en direct : envoyés, ouverts, réponses, rebonds, rendez-vous, envois sur 14 jours</li></ul>
+    </div><div class="stage"><figure class="frame"><div class="dots"><i></i><i></i><i></i></div><img loading="lazy" src="images/resultats.webp" alt="Résultats de campagne"></figure></div></div>
+
+    <div class="panel"><div>
+      <h3>Du numéro fiable à l'appel qualifié.</h3>
+      <p>Poste d'appel avec fiche du prospect, chronomètre, raccourcis clavier, notes et historique du contact.</p>
+      <ul class="ticks"><li>Numéros normalisés, type (mobile, fixe, VoIP, vert, surtaxé) et score de fiabilité de 0 à 100</li><li>Files d'appel avec rappels programmés, nouvelles tentatives, numéro réservé 10 minutes par agent</li><li>Assistant d'appel IA : script adapté à chaque prospect, réponses aux objections, chat en direct</li><li>Liste rouge (Do Not Call) exclue de toute liste d'appel</li></ul>
+    </div><div class="stage"><figure class="frame"><div class="dots"><i></i><i></i><i></i></div><img loading="lazy" src="images/calling.webp" alt="Poste d'appel"></figure><figure class="frame inset"><img loading="lazy" src="images/assistant.webp" alt="Assistant d'appel IA"></figure></div></div>
+
+    <div class="panel"><div>
+      <h3>Prêt en quelques minutes.</h3>
+      <p>Le guide « Démarrer » prend votre outil en main service par service : à quoi ça sert, le temps, le coût, les étapes pas à pas et un test de connexion.</p>
+      <ul class="ticks"><li>Questionnaire de démarrage qui adapte les sources à votre pays</li><li>Pastille de progression de la configuration</li><li>Documentation intégrée avec moteur de recherche, FAQ et lexique</li><li>Thème clair et sombre, interface adaptée mobile</li></ul>
+    </div><div class="stage"><figure class="frame"><div class="dots"><i></i><i></i><i></i></div><img loading="lazy" src="images/demarrer.webp" alt="Guide de démarrage"></figure></div></div>
+  </div>
+</section>
+
+<!-- ═════════ SOURCES ═════════ -->
+<section id="sources">
+  <div class="wrap">
+    <div class="tag"><b>02</b>Sources intégrées</div>
+    <h2 class="rv" style="max-width:900px">11 sources. Le mode Auto <em>choisit les meilleures</em> pour chaque pays.</h2>
+    <p class="lead rv d1">Chaque source peut être choisie ou ignorée, avec ses filtres propres&nbsp;: codes d'activité, effectifs, forme juridique.</p>
+    <div class="src">
+      <div class="sc rv"><small>Registres officiels</small><b>API Recherche d'entreprises</b><b>INSEE Sirene</b><b>Companies House</b><b>GLEIF</b></div>
+      <div class="sc rv d1"><small>Cartes &amp; bases ouvertes</small><b>OpenStreetMap</b><b>Wikidata</b></div>
+      <div class="sc rv d2"><small>Marchés publics</small><b>TED (Europe)</b><b>Banque mondiale</b></div>
+      <div class="sc rv d3"><small>Web</small><b>DuckDuckGo</b><b>Common Crawl par domaine national</b></div>
+      <div class="sc rv d3"><small>Presse</small><b>GDELT : entreprises qui recrutent, s'étendent, lèvent des fonds</b></div>
+    </div>
+    <div style="margin:40px auto 0;max-width:760px" class="frame rv"><div class="dots"><i></i><i></i><i></i></div><img loading="lazy" src="images/sources.webp" alt="Choix des sources" style="max-height:520px;object-fit:cover;object-position:top"></div>
+  </div>
+</section>
+
+<!-- ═════════ VÉRIFICATION ═════════ -->
+<section id="verification" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <div class="tag"><b>03</b>Vérification d'emails</div>
+      <h2 class="rv">Chaque adresse testée, <em>sans envoyer un seul message.</em></h2>
+      <p class="lead rv d1">Syntaxe, domaine jetable, serveur mail, test de la boîte, domaines « catch-all », boîte pleine, adresses génériques. Les invalides rejoignent automatiquement la blacklist : votre réputation d'expéditeur reste intacte.</p>
+      <div class="nums rv d2">
+        <div><b data-count="500">500</b><span>adresses collées,<br>résultat immédiat</span></div>
+        <div><b>20 Mo</b><span>fichier CSV, TXT<br>ou Excel importé</span></div>
+        <div><b data-count="5">5</b><span>feuilles Excel propres<br>en sortie</span></div>
+      </div>
+    </div>
+    <div class="legend rv d1">
+      <div class="lab">Un statut clair, un score, une explication</div>
+      <div class="lg"><span class="bd ok">Valide</span>La boîte existe et accepte le courrier.</div>
+      <div class="lg"><span class="bd warn">Risqué</span>Domaine « catch-all » ou adresse générique.</div>
+      <div class="lg"><span class="bd mu">Inconnu</span>Le serveur n'a pas permis de conclure.</div>
+      <div class="lg"><span class="bd bad">Invalide</span>Boîte inexistante : ajoutée à la blacklist.</div>
+      <div class="lg"><span class="bd in">Non vérifié</span>En attente, vérifiable en lot.</div>
+      <div class="lg"><span class="bd bk">Blacklisté</span>Jamais contacté, nulle part.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CONNECTEURS ═════════ -->
+<section id="connecteurs" class="blue">
+  <div class="wrap">
+    <div class="tag"><b>04</b>Connecteurs</div>
+    <h2 class="rv" style="max-width:900px">Vos outils, <em>branchés en quelques minutes.</em></h2>
+    <p class="lead rv d1">Emails, IA, rendez-vous, appels et CRM : chaque carte du guide « Démarrer » explique à quoi sert le service, où récupérer votre clé et où la coller.</p>
+    <div class="ig">
+      <h3>Boîtes d'envoi, IA et rendez-vous</h3>
+      <div class="logos">
+        <div class="lc rv"><img src="images/logos/gmail.webp" alt=""><div><b>Gmail</b><small>Boîte d'envoi</small></div></div>
+        <div class="lc rv d1"><img src="images/logos/outlook.webp" alt="" style="background:#fff;padding:6px"><div><b>Outlook · Microsoft 365</b><small>Boîte d'envoi</small></div></div>
+        <div class="lc rv d2"><svg><use href="#i-mail"/></svg><div><b>IMAP / SMTP</b><small>Tout fournisseur</small></div></div>
+        <div class="lc rv d3"><img src="images/logos/groq.webp" alt=""><div><b>Groq</b><small>Intelligence artificielle</small></div></div>
+        <div class="lc rv d3"><svg><use href="#i-cal"/></svg><div><b>Cal.com</b><small>Prise de rendez-vous</small></div></div>
+      </div>
+      <h3>Passer les appels</h3>
+      <div class="logos">
+        <div class="lc rv"><img src="images/logos/twilio.webp" alt=""><div><b>Twilio</b><small>Appels depuis un numéro Twilio</small></div></div>
+        <div class="lc rv d1"><img src="images/logos/aircall.webp" alt=""><div><b>Aircall</b><small>Lance l'appel dans Aircall</small></div></div>
+        <div class="lc rv d2"><img src="images/logos/whatsapp.webp" alt=""><div><b>WhatsApp</b><small>Conversation du prospect</small></div></div>
+        <div class="lc rv d3"><img src="images/logos/softphone.webp" alt=""><div><b>Softphone / téléphone</b><small>Zoiper, Linphone, 3CX, Teams…</small></div></div>
+        <div class="lc rv d3"><img src="images/logos/zapier.webp" alt=""><div><b>Webhook</b><small>Zapier, Make, n8n, 3CX, Ringover…</small></div></div>
+      </div>
+      <h3>Enregistrer les appels dans votre CRM</h3>
+      <div class="logos">
+        <div class="lc rv"><img src="images/logos/hubspot.webp" alt=""><div><b>HubSpot</b><small>Fiche contact + appel</small></div></div>
+        <div class="lc rv d1"><img src="images/logos/pipedrive.webp" alt=""><div><b>Pipedrive</b><small>Personne + activité « appel »</small></div></div>
+        <div class="lc rv d2"><img src="images/logos/salesforce.webp" alt=""><div><b>Salesforce</b><small>Lead + tâche d'appel</small></div></div>
+        <div class="lc rv d3"><img src="images/logos/zoho.webp" alt=""><div><b>Zoho CRM</b><small>Lead + note d'appel</small></div></div>
+        <div class="lc rv d3"><img src="images/logos/aircall.webp" alt=""><div><b>Aircall</b><small>Synchronise les fiches</small></div></div>
+        <div class="lc rv d3"><img src="images/logos/zapier.webp" alt=""><div><b>Webhook générique</b><small>Odoo, Notion, Sheets, CRM maison…</small></div></div>
+      </div>
+    </div>
+    <div class="frame rv" style="margin-top:56px"><div class="dots"><i></i><i></i><i></i></div><img loading="lazy" src="images/connecteurs.webp" alt="Connecteurs de téléphonie et CRM"></div>
+  </div>
+</section>
+
+<!-- ═════════ ÉQUIPE ═════════ -->
+<section id="equipe" class="dark">
+  <div class="wrap">
+    <div class="tag"><b>05</b>Mode équipe</div>
+    <h2 class="rv" style="max-width:860px">Toute votre équipe, <em>sans doublons.</em></h2>
+    <p class="lead rv d1">Un poste administrateur et des postes agents, reliés par un réseau privé chiffré (NetBird), avec un code d'invitation unique par agent.</p>
+    <div class="cols">
+      <div class="col rv"><h3>Aucun doublon entre agents</h3><p>Réservation atomique des contacts et des numéros.</p></div>
+      <div class="col rv d1"><h3>Quotas et objectifs</h3><p>Quotas journaliers par agent et objectifs d'emails, d'appels et de rendez-vous.</p></div>
+      <div class="col rv d2"><h3>Pool central de prospects</h3><p>Dépôt de fichiers ou partage de bases, filtres par pays, secteur, niveau, qualité d'email, distribution de lots à un agent.</p></div>
+      <div class="col rv"><h3>Listes partagées</h3><p>Blacklist et liste rouge partagées en temps réel.</p></div>
+      <div class="col rv d1"><h3>Supervision en direct</h3><p>Agents en ligne, classement du jour, activité du réseau sur 14 jours, statistiques par agent avec export CSV, journal d'audit.</p></div>
+      <div class="col rv d2"><h3>Gestion des appareils</h3><p>Ajout, suspension, nouveau code d'enrôlement, suppression avec libération des réservations.</p></div>
+    </div>
+    <div class="frame rv" style="margin-top:56px"><div class="dots"><i></i><i></i><i></i></div><img loading="lazy" src="images/dashboard.webp" alt="Tableau de bord des campagnes"></div>
+  </div>
+</section>
+
+<!-- ═════════ TÉLÉCHARGER ═════════ -->
+<section id="telecharger" class="dl">
+  <div class="wrap">
+    <div class="tag"><b>06</b>Téléchargement</div>
+    <h2 class="rv" style="max-width:860px">Installation en un <em>double-clic.</em></h2>
+    <p class="lead rv d1">Un seul dossier compressé (ZIP) pour Windows, Mac et Linux. Vos données sont conservées entre les redémarrages et les tâches interrompues reprennent automatiquement.</p>
+    <div class="dl-grid">
+      <article class="os rv" data-os="windows"><span class="badge">VOTRE SYSTÈME</span>
+        <div class="ic"><svg><use href="#i-win"/></svg></div><h3>Windows</h3><small>Windows · via Docker</small>
+        <ol><li><b>Téléchargez</b> le ZIP et décompressez-le.</li><li>Double-cliquez sur <code>install.bat</code>.</li><li>L'application s'ouvre automatiquement.</li></ol>
+        <a class="btn p" data-zip href="#"><svg><use href="#i-dl"/></svg>Télécharger le ZIP</a></article>
+      <article class="os rv d1" data-os="mac"><span class="badge">VOTRE SYSTÈME</span>
+        <div class="ic"><svg><use href="#i-mac"/></svg></div><h3>macOS</h3><small>Mac · via Docker</small>
+        <ol><li><b>Téléchargez</b> le ZIP et décompressez-le.</li><li>Double-cliquez sur <code>install.command</code>.</li><li>L'application s'ouvre automatiquement.</li></ol>
+        <a class="btn p" data-zip href="#"><svg><use href="#i-dl"/></svg>Télécharger le ZIP</a></article>
+      <article class="os rv d2" data-os="linux"><span class="badge">VOTRE SYSTÈME</span>
+        <div class="ic"><svg><use href="#i-lin"/></svg></div><h3>Linux</h3><small>Linux · via Docker</small>
+        <ol><li><b>Téléchargez</b> le ZIP et décompressez-le.</li><li>Lancez <code>install.sh</code>.</li><li>L'application s'ouvre automatiquement.</li></ol>
+        <a class="btn p" data-zip href="#"><svg><use href="#i-dl"/></svg>Télécharger le ZIP</a></article>
+    </div>
+    <div class="req rv"><svg width="22" height="22" style="fill:#2496ed"><use href="#i-dock"/></svg><span>L'installation passe par <b>Docker</b>. Le ZIP contient <code>docker-compose.yml</code>, <code>install.bat</code>, <code>install.command</code> et <code>install.sh</code>.</span></div>
+    <div class="req rv"><a class="btn g sm" data-rel href="#"><svg><use href="#i-gh"/></svg>Toutes les versions sur GitHub</a><a class="btn g sm" data-repo href="#">Code source</a><span>Licence : administrateur, agent ou essai de 3 jours.</span></div>
+  </div>
+</section>
+
+<!-- ═════════ DOC TEASER ═════════ -->
+<section id="doc" class="dark">
+  <div class="wrap">
+    <div class="tag"><b>07</b>Documentation</div>
+    <h2 class="rv" style="max-width:860px">Un guide pas à pas, <em>sans jargon.</em></h2>
+    <p class="lead rv d1">Toute la documentation du logiciel est intégrée : prise en main, prospection, campagnes, statuts d'emails, bonnes pratiques, FAQ et lexique.</p>
+    <div class="dt">
+      <a class="rv" href="docs.html#start"><b>Je démarre</b><span>Le parcours conseillé, de la configuration au premier rendez-vous.</span></a>
+      <a class="rv d1" href="docs.html#prospect"><b>Je cherche des prospects</b><span>Critères, sources, emails et décideurs en 3 étapes.</span></a>
+      <a class="rv d2" href="docs.html#campaigns"><b>Je lance une campagne</b><span>Leads, emails, envoi, réponses et rendez-vous.</span></a>
+      <a class="rv d3" href="docs.html#contacts"><b>Les statuts d'emails</b><span>Valide, risqué, inconnu, invalide, blacklisté.</span></a>
+    </div>
+    <div class="row" style="margin-top:36px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn w" href="docs.html">Ouvrir la documentation</a></div>
+  </div>
+</section>
+
+<!-- ═════════ FAQ ═════════ -->
+<section id="faq">
+  <div class="wrap">
+    <h2 class="rv">Questions fréquentes</h2>
+    <div class="faq">
+      <details class="rv"><summary>Que faut-il pour installer l'outil ?</summary><p>L'installation passe par Docker. Décompressez le ZIP puis double-cliquez sur le fichier d'installation de votre système : <code class="k">install.bat</code> (Windows), <code class="k">install.command</code> (Mac) ou <code class="k">install.sh</code> (Linux).</p></details>
+      <details class="rv"><summary>L'IA peut-elle inventer des informations ?</summary><p>L'IA n'utilise que ce que vous lui avez appris dans l'image de marque. Quand une information est inconnue, elle écrit « À préciser ». Dans la Recherche IA, chaque information porte sa source cliquable et ce qui n'est pas prouvé est retiré.</p></details>
+      <details class="rv"><summary>Mes emails vont-ils arriver en spam ?</summary><p>Prospector protège la réputation d'expéditeur : vérification des emails, montée en charge lente, réchauffement entre vos boîtes, lien de désinscription et gestion automatique des rebonds.</p></details>
+      <details class="rv"><summary>Puis-je travailler en équipe ?</summary><p>Oui, avec le mode équipe : un poste administrateur et des postes agents reliés par un réseau privé chiffré, sans doublon entre agents.</p></details>
+      <details class="rv"><summary>Quels pays sont couverts ?</summary><p>Plus de 100 pays, avec un repli automatique sur le web et les bases ouvertes quand il n'existe pas de registre officiel. L'outil est particulièrement adapté à l'Afrique francophone.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" style="color:#fff"><i></i>Prospector</a>
+    <span>Trouver. Contacter. Décrocher le rendez-vous.</span>
+    <span><a href="docs.html">Documentation</a> · <a data-repo href="#">GitHub</a> · <a href="#telecharger">Télécharger</a></span>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
