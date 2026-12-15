@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Documentation · Prospector</title>
+<meta name="description" content="Documentation de Prospector : installation, licence à vie, prospection, vérification d'emails, campagnes, appels et mode équipe.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234f46e5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='white' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+[hidden]{display:none!important}
+.topl{margin-left:auto;color:#c7c7d1;font-size:14px;font-weight:500;padding:8px 12px;border-radius:9px;transition:.2s}
+.topl:hover{background:#fff;color:var(--ink)}
+.lgd.w div{grid-template-columns:270px 1fr}
+@media(max-width:700px){.lgd.w div{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="../"><i></i>Prospector</a>
+    <a class="topl" href="../">Retour au logiciel</a>
+  </div>
+</header>
+
+<section class="dh dark">
+  <div class="wrap">
+    <div class="tag"><b>DOC</b>Documentation</div>
+    <h1 style="font-size:clamp(36px,5vw,64px)">Un guide pas à pas, <em>sans jargon.</em></h1>
+    <p class="lead" style="color:#c7c7d1">Installation, licence, prospection, campagnes, appels et mode équipe : tout le logiciel expliqué.</p>
+    <div class="sbox">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a5a66" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Rechercher dans la documentation" aria-label="Rechercher">
+    </div>
+  </div>
+</section>
+
+<div class="dg">
+  <aside class="toc">
+    <button data-t="start" class="on">Démarrer</button>
+    <button data-t="licence">Licence et achat</button>
+    <button data-t="prospect">Prospection</button>
+    <button data-t="ia">Recherche IA</button>
+    <button data-t="contacts">Entreprises et contacts</button>
+    <button data-t="verif">Vérification d'emails</button>
+    <button data-t="campaigns">Campagnes email</button>
+    <button data-t="deliv">Délivrabilité</button>
+    <button data-t="replies">Réponses et rendez-vous</button>
+    <button data-t="calls">Appels</button>
+    <button data-t="team">Mode équipe</button>
+    <button data-t="connectors">Connecteurs</button>
+    <button data-t="faq">Questions fréquentes</button>
+  </aside>
+
+  <div class="docs">
+
+    <article class="sec" id="start">
+      <header><span class="t">01</span><h2>Démarrer</h2><p>Installer Prospector et le prendre en main.</p></header>
+      <h4>Installation</h4>
+      <p>Prospector s'installe via Bureau, sur Windows, macOS et Linux. Un seul dossier compressé (ZIP) suffit.</p>
+      <ol class="st">
+        <li>Télécharge le ZIP depuis le site et décompresse-le.</li>
+        <li>Lance le fichier d'installation de ton système : <code>install.bat</code> (Windows), <code>install.command</code> (macOS) ou <code>install.sh</code> (Linux).</li>
+        <li>L'application s'ouvre automatiquement.</li>
+      </ol>
+      <p>Tes données sont conservées entre les redémarrages et les tâches interrompues reprennent automatiquement.</p>
+      <h4>Le guide « Démarrer »</h4>
+      <p>Le guide prend ton outil en main service par service : à quoi ça sert, le temps, le coût, les étapes pas à pas et un test de connexion.</p>
+      <ul class="ul">
+        <li>Un questionnaire de démarrage adapte les sources à ton pays.</li>
+        <li>Une pastille indique la progression de la configuration.</li>
+        <li>La documentation intégrée propose un moteur de recherche, une FAQ et un lexique.</li>
+        <li>Thème clair et sombre, interface adaptée au mobile.</li>
+      </ul>
+    </article>
+
+    <article class="sec" id="licence">
+      <header><span class="t">02</span><h2>Licence et achat</h2><p>Comment s'achète et se vérifie la licence.</p></header>
+      <h4>Les types de licence</h4>
+      <ul class="ul">
+        <li><b>Essai</b> : 3 jours.</li>
+        <li><b>Administrateur</b> : le poste qui pilote le mode équipe.</li>
+        <li><b>Agent</b> : les postes reliés à l'administrateur (voir « Mode équipe »).</li>
+      </ul>
+      <h4>Acheter la licence à vie</h4>
+      <p>L'achat se fait directement dans le logiciel. La licence est à vie : 150&nbsp;€, payés une seule fois.</p>
+      <ol class="st">
+        <li>Dans le logiciel, démarre l'achat de la licence. Le logiciel relaie ta demande au serveur de licences, il ne décide de rien lui-même.</li>
+        <li>Règle la commande.</li>
+        <li>Le logiciel interroge le serveur de licences. Dès que la commande est payée, le serveur renvoie ta clé.</li>
+        <li>La clé est activée automatiquement sur cette installation : tu n'as rien à saisir.</li>
+        <li>Tu arrives sur la page de félicitations, puis tu retournes dans le logiciel.</li>
+      </ol>
+      <div class="co info"><b>À savoir</b><span>Si une licence complète valide est déjà active sur cette installation, la clé reçue n'est pas réactivée.</span></div>
+      <h4>Une licence liée à une installation</h4>
+      <p>Le logiciel enregistre un identifiant d'installation dans son dossier de données, et ta licence est vérifiée avec cet identifiant. Si ce dossier est supprimé, un nouvel identifiant est créé et le logiciel affiche « Licence liée à une autre installation ».</p>
+      <div class="co warn"><b>Important</b><span>Ne supprime pas le dossier de données de l'application.</span></div>
+      <h4>Vérification en ligne</h4>
+      <p>Environ une fois par jour, le logiciel vérifie ta licence auprès du serveur de licences. Voici les messages possibles :</p>
+      <div class="lgd w">
+        <div><b>Aucune licence activée</b><span>Aucune clé n'est enregistrée.</span></div>
+        <div><b>Licence expirée / Licence révoquée</b><span>Le serveur indique que la licence n'est plus active.</span></div>
+        <div><b>Période d'essai terminée</b><span>La date de fin de l'essai est dépassée.</span></div>
+        <div><b>Horloge du PC incohérente</b><span>La date du PC est antérieure à la dernière vérification enregistrée. Connecte-toi à Internet puis clique sur Vérifier.</span></div>
+        <div><b>Vérification en ligne nécessaire</b><span>La période de validité hors ligne est dépassée. Connecte-toi à Internet.</span></div>
+        <div><b>Licence liée à une autre installation</b><span>La licence enregistrée correspond à un autre identifiant d'installation.</span></div>
+        <div><b>Serveur de licences injoignable</b><span>Vérifie ta connexion Internet.</span></div>
+      </div>
+    </article>
+
+    <article class="sec" id="prospect">
+      <header><span class="t">03</span><h2>Prospection</h2><p>Trouver des entreprises dans plus de 100 pays, depuis 11 sources.</p></header>
+      <p>La recherche multi-sources tourne en tâche de fond : lance-la, puis ferme la page. Si elle est interrompue, elle reprend seule au dernier point d'avancement.</p>
+      <ul class="ul">
+        <li>Plusieurs secteurs et plusieurs pays dans une même recherche.</li>
+        <li>Raccourcis par zone : Afrique de l'Ouest, Afrique centrale, Maghreb, Europe.</li>
+        <li>16 secteurs prédéfinis, traduits automatiquement pour chaque source.</li>
+        <li>Récapitulatif en direct et bouton « Réutiliser » pour relancer une ancienne recherche.</li>
+      </ul>
+      <h4>Les sources</h4>
+      <div class="cg">
+        <div class="cd"><b>Registres officiels</b><span>API Recherche d'entreprises, INSEE Sirene, Companies House, GLEIF.</span></div>
+        <div class="cd"><b>Cartes et bases ouvertes</b><span>OpenStreetMap, Wikidata.</span></div>
+        <div class="cd"><b>Marchés publics</b><span>TED (Europe), Banque mondiale.</span></div>
+        <div class="cd"><b>Web</b><span>DuckDuckGo, Common Crawl par domaine national.</span></div>
+        <div class="cd"><b>Presse</b><span>GDELT : entreprises qui recrutent, s'étendent, lèvent des fonds.</span></div>
+      </div>
+      <p>Le mode Auto choisit les meilleures sources pour chaque pays. Chaque source peut aussi être choisie ou ignorée, avec ses filtres propres : codes d'activité, effectifs, forme juridique. Là où il n'existe pas de registre officiel, l'outil se replie automatiquement sur le web et les bases ouvertes.</p>
+    </article>
+
+    <article class="sec" id="ia">
+      <header><span class="t">04</span><h2>Recherche IA</h2><p>Un agent de recherche qui cite ses sources.</p></header>
+      <p>Demande par exemple : « Trouve-moi les contacts de Sonatel (Sénégal) : décideurs, emails, téléphones. » L'agent pilote registres, sites, presse, offres d'emploi et marchés publics.</p>
+      <ul class="ul">
+        <li>Dossier sourcé : fiche, contacts, organigramme, clients, partenaires, marchés gagnés, accroches d'actualité.</li>
+        <li>Rien n'est inventé : chaque information porte sa source cliquable, ce qui n'est pas prouvé est retiré.</li>
+        <li>Protection anti-homonymes (nom et pays) et emails vérifiés en SMTP pour les décideurs.</li>
+        <li>Approche recommandée avec brouillon du premier message.</li>
+      </ul>
+    </article>
+
+    <article class="sec" id="contacts">
+      <header><span class="t">05</span><h2>Entreprises et contacts</h2><p>Des personnes, pas seulement des « contact@ ».</p></header>
+      <p>Prospector garde une base unique et dédoublonnée : numéro légal, puis domaine, puis nom et ville. Il lit les pages contact, équipe, direction et mentions légales.</p>
+      <ul class="ul">
+        <li>Extraction : nom, poste, email, téléphone, profil.</li>
+        <li>Classement par niveau (dirigeant, directeur, manager, équipe) et par département.</li>
+        <li>Les adresses probables ne sont conservées que si elles sont confirmées.</li>
+        <li>Import CSV, Excel, PDF, page HTML ou lien web ; export Excel ou CSV.</li>
+      </ul>
+    </article>
+
+    <article class="sec" id="verif">
+      <header><span class="t">06</span><h2>Vérification d'emails</h2><p>Chaque adresse est testée, sans envoyer un seul message.</p></header>
+      <p>Prospector contrôle la syntaxe, le domaine jetable, le serveur mail, la boîte, les domaines « catch-all », la boîte pleine et les adresses génériques. Les adresses invalides rejoignent automatiquement la blacklist : ta réputation d'expéditeur reste intacte.</p>
+      <h4>Les statuts</h4>
+      <div class="lgd">
+        <div><span class="bd ok">Valide</span><span>La boîte existe et accepte le courrier.</span></div>
+        <div><span class="bd warn">Risqué</span><span>Domaine « catch-all » ou adresse générique.</span></div>
+        <div><span class="bd mu">Inconnu</span><span>Le serveur n'a pas permis de conclure.</span></div>
+        <div><span class="bd bad">Invalide</span><span>Boîte inexistante : ajoutée à la blacklist.</span></div>
+        <div><span class="bd in">Non vérifié</span><span>En attente, vérifiable en lot.</span></div>
+        <div><span class="bd bk">Blacklisté</span><span>Jamais contacté, nulle part.</span></div>
+      </div>
+      <h4>Limites</h4>
+      <ul class="ul">
+        <li>Jusqu'à 500 adresses collées, avec un résultat immédiat.</li>
+        <li>Fichier CSV, TXT ou Excel importé : 20 Mo maximum.</li>
+        <li>5 feuilles Excel propres en sortie.</li>
+      </ul>
+    </article>
+
+    <article class="sec" id="campaigns">
+      <header><span class="t">07</span><h2>Campagnes email</h2><p>Des séquences qui sonnent comme toi.</p></header>
+      <p>Une séquence se compose d'un premier email et de relances avec délais. Les relances s'arrêtent dès que le lead répond.</p>
+      <ul class="ul">
+        <li>Personnalisation : prénom, entreprise, poste, ville, lien de rendez-vous et variantes {Bonjour|Salut}.</li>
+        <li>Plusieurs boîtes expéditrices, avec répartition de la charge.</li>
+        <li>Planning : jours, heures, fuseau, limite quotidienne.</li>
+        <li>Pièces jointes : jusqu'à 10 Mo par fichier et 15 Mo au total.</li>
+        <li>Séquences email et campagnes d'appels, sans doublons.</li>
+      </ul>
+    </article>
+
+    <article class="sec" id="deliv">
+      <header><span class="t">08</span><h2>Délivrabilité</h2><p>Arriver en boîte de réception, pas en spam.</p></header>
+      <p>Connecte Gmail, Microsoft 365 / Outlook ou tout fournisseur IMAP/SMTP, avec un test de connexion.</p>
+      <ul class="ul">
+        <li>Réchauffement automatique entre tes boîtes.</li>
+        <li>Montée en charge lente, limites quotidiennes et horaires.</li>
+        <li>Rebonds et désinscriptions gérés seuls et ajoutés à la blacklist.</li>
+        <li>Résultats en direct : envoyés, ouverts, réponses, rebonds, rendez-vous, envois sur 14 jours.</li>
+      </ul>
+    </article>
+
+    <article class="sec" id="replies">
+      <header><span class="t">09</span><h2>Réponses et rendez-vous</h2><p>L'IA classe, résume et prépare la réponse.</p></header>
+      <p>Trois modes par campagne : l'IA prépare un brouillon que tu valides (conseillé), l'IA répond seule avec un seuil de confiance, ou pas d'IA.</p>
+      <ul class="ul">
+        <li>Classement : intéressé, demande de rendez-vous, question, objection, pas intéressé, désinscription, absent.</li>
+        <li>Intégration Cal.com : créneaux réellement libres, réservation automatique à la confirmation.</li>
+        <li>L'IA n'utilise que ce que tu lui as appris (image de marque). Quand une information est inconnue, elle écrit « À préciser ».</li>
+        <li>Calendrier mensuel unique avec badge IA.</li>
+      </ul>
+    </article>
+
+    <article class="sec" id="calls">
+      <header><span class="t">10</span><h2>Appels</h2><p>Du numéro fiable à l'appel qualifié.</p></header>
+      <p>Le poste d'appel affiche la fiche du prospect, un chronomètre, des raccourcis clavier, les notes et l'historique du contact.</p>
+      <ul class="ul">
+        <li>Numéros normalisés, type (mobile, fixe, VoIP, vert, surtaxé) et score de fiabilité de 0 à 100.</li>
+        <li>Files d'appel avec rappels programmés, nouvelles tentatives, numéro réservé 10 minutes par agent.</li>
+        <li>Assistant d'appel IA : script adapté à chaque prospect, réponses aux objections, chat en direct.</li>
+        <li>Liste rouge (Do Not Call) exclue de toute liste d'appel.</li>
+      </ul>
+    </article>
+
+    <article class="sec" id="team">
+      <header><span class="t">11</span><h2>Mode équipe</h2><p>Toute ton équipe, sans doublons.</p></header>
+      <p>Un poste administrateur et des postes agents sont reliés par un réseau privé chiffré (NetBird).</p>
+      <h4>Inviter un agent</h4>
+      <p>L'administrateur génère un code d'invitation unique par agent. L'agent le saisit à l'activation, à la place d'une clé de licence : le code contient la licence agent, l'adresse du hub et la clé du réseau privé de l'administrateur. Le logiciel de l'agent démarre le réseau privé puis se connecte au hub.</p>
+      <ul class="ul">
+        <li>Aucun doublon entre agents : réservation atomique des contacts et des numéros.</li>
+        <li>Quotas journaliers par agent et objectifs d'emails, d'appels et de rendez-vous.</li>
+        <li>Pool central de prospects : dépôt de fichiers ou partage de bases, filtres par pays, secteur, niveau, qualité d'email, distribution de lots à un agent.</li>
+        <li>Blacklist et liste rouge partagées en temps réel.</li>
+        <li>Supervision en direct : agents en ligne, classement du jour, activité du réseau sur 14 jours, statistiques par agent avec export CSV, journal d'audit.</li>
+        <li>Gestion des appareils : ajout, suspension, nouveau code d'enrôlement, suppression avec libération des réservations.</li>
+      </ul>
+    </article>
+
+    <article class="sec" id="connectors">
+      <header><span class="t">12</span><h2>Connecteurs</h2><p>Tes outils, branchés en quelques minutes.</p></header>
+      <p>Chaque carte du guide « Démarrer » explique à quoi sert le service, où récupérer ta clé et où la coller.</p>
+      <div class="cg">
+        <div class="cd"><b>Boîtes d'envoi, IA et rendez-vous</b><span>Gmail, Outlook · Microsoft 365, IMAP / SMTP, Groq, Cal.com.</span></div>
+        <div class="cd"><b>Passer les appels</b><span>Twilio, Aircall, WhatsApp, softphone / téléphone (Zoiper, Linphone, 3CX, Teams…), webhook (Zapier, Make, n8n, 3CX, Ringover…).</span></div>
+        <div class="cd"><b>Enregistrer les appels dans ton CRM</b><span>HubSpot, Pipedrive, Salesforce, Zoho CRM, Aircall, webhook générique (Odoo, Notion, Sheets, CRM maison…).</span></div>
+      </div>
+    </article>
+
+    <article class="sec fq" id="faq">
+      <header><span class="t">13</span><h2>Questions fréquentes</h2></header>
+      <details><summary>Que faut-il pour installer l'outil ?</summary><p>Décompresse le ZIP puis lance le fichier d'installation de ton système : <code>install.bat</code> (Windows), <code>install.command</code> (Mac) ou <code>install.sh</code> (Linux).</p></details>
+      <details><summary>L'IA peut-elle inventer des informations ?</summary><p>L'IA n'utilise que ce que tu lui as appris dans l'image de marque. Quand une information est inconnue, elle écrit « À préciser ». Dans la Recherche IA, chaque information porte sa source cliquable et ce qui n'est pas prouvé est retiré.</p></details>
+      <details><summary>Mes emails vont-ils arriver en spam ?</summary><p>Prospector protège la réputation d'expéditeur : vérification des emails, montée en charge lente, réchauffement entre tes boîtes, lien de désinscription et gestion automatique des rebonds.</p></details>
+      <details><summary>Puis-je travailler en équipe ?</summary><p>Oui, avec le mode équipe : un poste administrateur et des postes agents reliés par un réseau privé chiffré, sans doublon entre agents.</p></details>
+      <details><summary>Quels pays sont couverts ?</summary><p>Plus de 100 pays, avec un repli automatique sur le web et les bases ouvertes quand il n'existe pas de registre officiel. L'outil est particulièrement adapté à l'Afrique francophone.</p></details>
+      <details><summary>Combien coûte la licence ?</summary><p>La licence est à vie : 150&nbsp;€, payés une seule fois, directement dans le logiciel.</p></details>
+    </article>
+
+    <div class="empty" id="empty" hidden>Aucun résultat pour cette recherche.</div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="../" style="color:#fff"><i></i>Prospector</a>
+    <span>Trouver. Contacter. Décrocher le rendez-vous.</span>
+    <span><a href="../">Retour au logiciel</a></span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const secs = [...document.querySelectorAll(".sec")], btns = [...document.querySelectorAll(".toc button")];
+  const q = document.getElementById("q"), empty = document.getElementById("empty");
+  btns.forEach(b => b.onclick = () => document.getElementById(b.dataset.t).scrollIntoView({ behavior: "smooth" }));
+  q.oninput = () => {
+    const v = q.value.trim().toLowerCase(); let n = 0;
+    secs.forEach((s, i) => { const ok = !v || s.textContent.toLowerCase().includes(v); s.hidden = !ok; btns[i].hidden = !ok; if (ok) n++; });
+    empty.hidden = n > 0;
+  };
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) btns.forEach(b => b.classList.toggle("on", b.dataset.t === e.target.id));
+    }), { rootMargin: "-30% 0px -60% 0px" });
+    secs.forEach(s => io.observe(s));
+  }
+})();
+</script>
+<script src="../i18n.js" data-base="../i18n/"></script>
+</body>
+</html>
